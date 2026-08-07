@@ -1,0 +1,21 @@
+{
+  "name": "create-shadcn-vue",
+  "version": "0.1.0",
+  "description": "Scaffold a new Vue project preconfigured with Tailwind and shadcn-vue.",
+  "type": "module",
+  "bin": {
+    "create-shadcn-vue": "index.js"
+  },
+  "files": [
+    "index.js",
+    "lib.js"
+  ],
+  "scripts": {
+    "test": "vitest run"
+  },
+  "keywords": ["vue", "shadcn", "shadcn-vue", "tailwindcss", "scaffold"],
+  "license": "MIT",
+  "devDependencies": {
+    "vitest": "^2.0.0"
+  }
+}
