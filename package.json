@@ -4,7 +4,7 @@
   "description": "Scaffold a new Vue project preconfigured with Tailwind and shadcn-vue.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/McNull/create-shadcn-vue"
+    "url": "git+https://github.com/McNull/create-shadcn-vue.git"
   },
   "type": "module",
   "bin": {
@@ -18,7 +18,13 @@
   "scripts": {
     "test": "vitest run"
   },
-  "keywords": ["vue", "shadcn", "shadcn-vue", "tailwindcss", "scaffold"],
+  "keywords": [
+    "vue",
+    "shadcn",
+    "shadcn-vue",
+    "tailwindcss",
+    "scaffold"
+  ],
   "license": "MIT",
   "engines": {
     "node": ">=18"
