@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
-  USAGE, detectPackageManager, parseArgs,
+  HEADER, USAGE, detectPackageManager, parseArgs,
   patchTsconfig, VITE_CONFIG, addTailwindImport, addCssImport,
   allowBuildScriptsPkg, pnpmWorkspaceYaml,
   featuresToPrompt, buildVueArgs, APP_VUE, doneMessage,
@@ -83,9 +83,15 @@ async function main() {
     console.log(USAGE)
     process.exit(1)
   }
+  if (plan.version) {
+    const { version } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
+    return console.log(version)
+  }
   if (plan.help) return console.log(USAGE)
   if (plan.vueHelp) return run(...splitCmd(createArgs([...pm.create, 'vue'], ['--help'])))
   if (plan.shadcnHelp) return run(...splitCmd([...pm.dlx, 'shadcn-vue@latest', 'init', '--help']))
+
+  console.log(HEADER)
 
   if (!has(pm.name)) {
     console.error(`${pm.name} is not installed. Install it first: https://pnpm.io/installation`)

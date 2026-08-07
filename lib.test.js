@@ -22,6 +22,11 @@ describe('parseArgs', () => {
     expect(p.vueArgs).toContain('--vitest')
     expect(p.shadcnArgs).toContain('--defaults')
   })
+  it('--version skips the project-name requirement', () => {
+    const p = parseArgs(['--version'])
+    expect(p.version).toBe(true)
+    expect(p.error).toBeUndefined()
+  })
   it('help variants skip the project-name requirement', () => {
     expect(parseArgs(['--help']).help).toBe(true)
     expect(parseArgs(['--vue-help']).error).toBeUndefined()

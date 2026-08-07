@@ -1,9 +1,16 @@
 // Pure, testable helpers for create-shadcn-vue.
 
+export const HEADER = String.raw`
+▄█████ ▄▄ ▄▄  ▄▄▄  ▄▄▄▄   ▄▄▄▄ ▄▄  ▄▄     ██  ██ ▄▄ ▄▄ ▄▄▄▄▄ 
+▀▀▀▄▄▄ ██▄██ ██▀██ ██▀██ ██▀▀▀ ███▄██ ▄▄▄ ██▄▄██ ██ ██ ██▄▄  
+█████▀ ██ ██ ██▀██ ████▀ ▀████ ██ ▀██      ▀██▀  ▀███▀ ██▄▄▄
+`
+
 export const USAGE = `pnpm create shadcn-vue@latest [options] <project-name>
 
 Options:
   --help, -h        Show this help message and exit
+  --version         Print the version number and exit
   --default         Combine all defaults for vue, tailwindcss, shadcn-vue and vitest.
   --cwd <dir>       Directory to create the project in (default: current dir).
   --verbose         Print each command before running it.
@@ -35,6 +42,7 @@ export function detectPackageManager(userAgent = '') {
 export function parseArgs(argv) {
   const out = {
     help: false,
+    version: false,
     vueHelp: false,
     shadcnHelp: false,
     defaults: false,
@@ -52,6 +60,7 @@ export function parseArgs(argv) {
     if (arg === '--cwd') out.cwd = argv[++i] ?? '.'
     else if (arg.startsWith('--cwd=')) out.cwd = arg.slice('--cwd='.length)
     else if (arg === '--help' || arg === '-h') out.help = true
+    else if (arg === '--version') out.version = true
     else if (arg === '--vue-help') out.vueHelp = true
     else if (arg === '--shadcn-help') out.shadcnHelp = true
     else if (arg === '--default') out.defaults = true
@@ -69,7 +78,7 @@ export function parseArgs(argv) {
     out.shadcnArgs.unshift('--defaults')
   }
 
-  const wantsHelp = out.help || out.vueHelp || out.shadcnHelp
+  const wantsHelp = out.help || out.version || out.vueHelp || out.shadcnHelp
   if (!wantsHelp && !out.projectName && !out.error) out.error = 'Missing <project-name>.'
   return out
 }
