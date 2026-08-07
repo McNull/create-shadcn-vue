@@ -15,6 +15,9 @@
   },
   "keywords": ["vue", "shadcn", "shadcn-vue", "tailwindcss", "scaffold"],
   "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
   "devDependencies": {
     "vitest": "^2.0.0"
   }
